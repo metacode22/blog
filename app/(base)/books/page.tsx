@@ -144,6 +144,12 @@ export default function BooksPage() {
             </li>
           </ul>
         </div>
+        <div>
+          <h4>1월</h4>
+          <ul>
+            <li>절박함을 버린 남자들</li>
+          </ul>
+        </div>
       </div>
       <hr />
       <div>
