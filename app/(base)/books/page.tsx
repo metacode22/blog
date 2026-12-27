@@ -15,7 +15,9 @@ export default function BooksPage() {
         <div>
           <h4>12월</h4>
           <ul>
-            <li>브람스를 좋아하세요...</li>
+            <li>
+              <Link href='/books/aimez-vous-brahms'>브람스를 좋아하세요...</Link>
+            </li>
           </ul>
         </div>
         <div>
