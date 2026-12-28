@@ -5,15 +5,18 @@ import { isLocalhost } from '@/src/utils/localhost';
 import { prisma } from '@/src/utils/prisma';
 
 export async function GET(request: NextRequest) {
-  const slug = request.nextUrl.searchParams.get('slug');
+  const slugs = request.nextUrl.searchParams.get('slugs')?.split(',').filter(Boolean);
 
-  if (!slug) {
-    return NextResponse.json({ error: 'Slug is required' }, { status: 400 });
+  if (!slugs?.length) {
+    return NextResponse.json({ error: 'Slugs are required' }, { status: 400 });
   }
 
-  const post = await prisma.post.findUnique({ where: { slug } });
+  const posts = await prisma.post.findMany({
+    where: { slug: { in: slugs } },
+    select: { slug: true, views: true },
+  });
 
-  return NextResponse.json({ views: post?.views ?? 0 });
+  return NextResponse.json(Object.fromEntries(posts.map(({ slug, views }) => [slug, views])));
 }
 
 export async function POST(request: NextRequest) {
