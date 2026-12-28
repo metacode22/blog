@@ -17,9 +17,11 @@ export function ListItem({
     readingTime,
   },
   href,
+  category,
 }: {
   item: Item<Meta>;
   href: string;
+  category?: string;
 }) {
   return (
     <li className='flex items-start gap-10'>
@@ -31,6 +33,12 @@ export function ListItem({
           <div className='flex flex-col items-start gap-1'>
             {summary && <Summary>{summary}</Summary>}
             <div className='flex items-center gap-2'>
+              {category && (
+                <>
+                  <span className='text-xs text-gray-400'>{category}</span>
+                  <Bullet />
+                </>
+              )}
               <Time date={updatedAt} />
               <Bullet />
               <ReadingTime readingTime={readingTime} />
