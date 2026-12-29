@@ -18,7 +18,8 @@ export async function generateStaticParams() {
   }));
 }
 
-export async function generateMetadata({ params: { slug } }: { params: { slug: string } }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
   const post = getPosts().find((post) => post.slug === slug);
 
   if (!post) return {};
@@ -43,7 +44,8 @@ export async function generateMetadata({ params: { slug } }: { params: { slug: s
   };
 }
 
-export default async function PostPage({ params: { slug } }: { params: { slug: string } }) {
+export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
   const post = getPosts().find((post) => post.slug === slug);
 
   if (!post) notFound();

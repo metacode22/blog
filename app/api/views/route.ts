@@ -21,7 +21,7 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   const slug = request.nextUrl.searchParams.get('slug');
-  const ip = request.ip ?? request.headers.get('X-Forwarded-For');
+  const ip = request.headers.get('X-Real-IP') ?? request.headers.get('X-Forwarded-For');
 
   if (!slug) {
     return NextResponse.json({ error: 'Slug is required' }, { status: 400 });
