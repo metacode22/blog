@@ -1,0 +1,73 @@
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm;
+  }
+
+  /* 다크 모드에서 인쇄해도 흰 종이에 검은 글씨로 나오게 한다. */
+  html:has(.retrospect),
+  .retrospect,
+  .retrospect * {
+    background: transparent !important;
+    color: #000 !important;
+  }
+
+  body:has(.retrospect),
+  body:has(.retrospect) > main {
+    display: block;
+    max-width: none;
+    padding: 0;
+  }
+
+  .retrospect {
+    padding-bottom: 0;
+  }
+
+  .retrospect .screen-only,
+  .retrospect .answer-input {
+    display: none;
+  }
+
+  .retrospect .part-header,
+  .retrospect h3 {
+    break-after: avoid;
+  }
+
+  .retrospect .part-header {
+    break-inside: avoid;
+  }
+
+  .retrospect .question {
+    margin-top: 7mm;
+  }
+
+  .retrospect .answer-label {
+    padding-top: 0;
+  }
+
+  .retrospect .answer-text {
+    visibility: visible;
+    padding: 0;
+  }
+
+  .retrospect[data-print-mode='blank'] .answer-text {
+    display: none;
+  }
+
+  .retrospect[data-print-mode='blank'] .question {
+    break-inside: avoid;
+  }
+
+  .retrospect[data-print-mode='blank'] .answer-label {
+    padding-top: 1.5mm;
+  }
+
+  .retrospect[data-print-mode='blank'] .blank-lines {
+    display: block;
+  }
+
+  .retrospect .blank-line {
+    height: 8.5mm;
+    border-bottom: 1px solid #bbb;
+  }
+}
